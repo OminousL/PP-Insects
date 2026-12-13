@@ -564,7 +564,7 @@
     <script>
         // --- State Management ---
         let state = {
-            waterside: []
+            waterside: [],
             grotto: [],
             isopod: [],
             firefly: [],
@@ -576,7 +576,7 @@
             
         };
 
-        const STORAGE_KEY = 'pp_routine_data';
+        const STORAGE_KEY = 'ppinsect_routine_data';
 
         // --- Waterside Zone ---
         const defaultWaterside = [
@@ -734,7 +734,7 @@
         ];
 
         // --- All Insects ---
-        const defaultInsect = [
+        // const defaultInsect = [
             // "Army Ant",
             // "Aurora Swallowtail",
             // "Azure Metallic Hedge Blue",
@@ -787,7 +787,7 @@
             // "Helena Morpho",
             // "Honey Bee",
             // "Honeypot Ant",
-            "// Hummingbird Hawkmoth",
+            // "Hummingbird Hawkmoth",
             // "Indigo Beetle",
             // "Jade Baron",
             // "Jewel Beetle",
@@ -838,7 +838,7 @@
         
         let taskDefaults = {
             waterside: defaultWaterside,
-            grotto: defaultGrotto
+            grotto: defaultGrotto,
             isopod: defaultIsopod,
             firefly: defaultFirefly,
             forest: defaultForest,
@@ -1004,13 +1004,12 @@
                 const types = [
                     'waterside',
                     'grotto',
-                    'isopod'
+                    'isopod',
                     'firefly',
                     'forest',
                     'garden',
                     'grassland',
                     'desert'
-                    
                 ];
         
                 types.forEach(type => {
@@ -1090,7 +1089,7 @@
         function updateCounters() {
             const types = [
                 'waterside',
-                'grotto'
+                'grotto',
                 'isopod',
                 'firefly',
                 'forest',
