@@ -528,7 +528,7 @@
                 onchange="loadDefaultsIntoEditor()"
                 style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px;"
             >
-                <option value="waterslide">Waterslide Zone</option>
+                <option value="waterside">Waterside Zone</option>
                 <option value="grotto">Grotto Cave Zone</option>
                 <option value="isopod">Isopod Cave Zone</option>
                 <option value="firefly">Firefly Cave Zone</option>
@@ -709,7 +709,7 @@
         ];
 
         // --- Grassland Zone ---
-        const defaultGlassland = [
+        const defaultGrassland = [
             "Army Ant",
             "Bombardier Beetle",
             "Dung Beetle",
@@ -1291,15 +1291,15 @@
         
         function restoreDefaultTasks() {
             const type = document.getElementById('defaults-category').value;
-        
+
             if (!confirm(
                 `Restore the saved default tasks for ${type}?`
             )) {
                 return;
             }
-        
+
             applyDefaultTasks(type);
-        
+
             closeDefaultsEditor();
         }
 
