@@ -1050,8 +1050,25 @@
                             task.isDefault = taskDefaults[type].includes(task.text);
                         }
                     });
+
+                    // Add newly introduced default insects without
+                    // affecting existing completion progress
+                    taskDefaults[type].forEach(text => {
+                        const alreadyExists = state[type].some(
+                            task => task.text === text
+                        );
+
+                        if (!alreadyExists) {
+                            state[type].push({
+                                id: crypto.randomUUID(),
+                                text: text,
+                                completed: false,
+                                isDefault: true
+                            });
+                        }
+                    });
                 });
-        
+
                 saveState();
         
             } else {
