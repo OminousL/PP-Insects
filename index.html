@@ -868,16 +868,21 @@
         };
         
         function loadTaskDefaults() {
-            const savedDefaults = localStorage.getItem(DEFAULTS_KEY);
-        
-            if (savedDefaults) {
+            try {
+                const savedDefaults = localStorage.getItem(DEFAULTS_KEY);
+
+                if (!savedDefaults) return;
+
                 const parsed = JSON.parse(savedDefaults);
-        
+
                 Object.keys(taskDefaults).forEach(type => {
                     if (Array.isArray(parsed[type])) {
                         taskDefaults[type] = parsed[type];
                     }
                 });
+
+            } catch (error) {
+                console.error('Error loading default tasks:', error);
             }
         }
         
@@ -1313,14 +1318,28 @@
             const type = document.getElementById('defaults-category').value;
 
             if (!confirm(
-                `Restore the saved default tasks for ${type}?`
+                `Restore the original default tasks for ${type}?`
             )) {
                 return;
             }
 
+            const originalDefaults = {
+                waterside: defaultWaterside,
+                grotto: defaultGrotto,
+                isopod: defaultIsopod,
+                firefly: defaultFirefly,
+                forest: defaultForest,
+                garden: defaultGarden,
+                grassland: defaultGrassland,
+                desert: defaultDesert
+            };
+
+            taskDefaults[type] = [...originalDefaults[type]];
+
+            saveTaskDefaults();
             applyDefaultTasks(type);
 
-            closeDefaultsEditor();
+            loadDefaultsIntoEditor();
         }
 
         // Initialize on load
